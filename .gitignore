@@ -1,0 +1,5 @@
+ai-service/.env
+ai-service/venv/
+java-backend/target/
+java-backend/temp-repo/
+.idea/
