@@ -1,0 +1,77 @@
+<main class="shell">
+  <section class="workspace">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI Doc Generator</p>
+        <h1>Generate practical code documentation</h1>
+      </div>
+      <div class="status" [class.error]="isError">{{ status }}</div>
+    </header>
+
+    <div class="grid">
+      <form class="panel input-panel" (ngSubmit)="generateDocs()">
+        <div class="tabs" role="tablist" aria-label="Input source">
+          <button
+            *ngFor="let item of modes"
+            class="tab"
+            [class.active]="mode === item.id"
+            type="button"
+            (click)="setMode(item.id)"
+          >
+            {{ item.label }}
+          </button>
+        </div>
+
+        <label class="field">
+          <span>Language</span>
+          <input name="language" [(ngModel)]="language" autocomplete="off">
+        </label>
+
+        <label class="field" *ngIf="mode === 'code'">
+          <span>Code</span>
+          <textarea
+            name="code"
+            [(ngModel)]="code"
+            spellcheck="false"
+            placeholder="Paste source code here"
+          ></textarea>
+        </label>
+
+        <label class="field" *ngIf="mode === 'file'">
+          <span>Upload file</span>
+          <input type="file" (change)="onFileSelected($event)">
+        </label>
+
+        <label class="field" *ngIf="mode === 'github'">
+          <span>GitHub file URL</span>
+          <input
+            name="githubUrl"
+            [(ngModel)]="githubUrl"
+            placeholder="https://github.com/user/repo/blob/main/src/App.java"
+          >
+        </label>
+
+        <label class="field" *ngIf="mode === 'repo'">
+          <span>Repository URL</span>
+          <input
+            name="repoUrl"
+            [(ngModel)]="repoUrl"
+            placeholder="https://github.com/user/repo.git"
+          >
+        </label>
+
+        <button class="primary" type="submit" [disabled]="isWorking">
+          {{ isWorking ? 'Generating...' : 'Generate documentation' }}
+        </button>
+      </form>
+
+      <section class="panel output-panel" aria-live="polite">
+        <div class="output-header">
+          <h2>Result</h2>
+          <button type="button" class="secondary" (click)="copyResult()">Copy</button>
+        </div>
+        <pre>{{ result }}</pre>
+      </section>
+    </div>
+  </section>
+</main>

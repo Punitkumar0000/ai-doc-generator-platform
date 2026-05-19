@@ -1,5 +1,8 @@
 ai-service/.env
 ai-service/venv/
+**/__pycache__/
+*.py[cod]
+.DS_Store
 java-backend/target/
 java-backend/temp-repo/
 .idea/

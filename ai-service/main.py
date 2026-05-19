@@ -11,3 +11,9 @@ def home():
 @app.post("/generate-docs")
 def generate_docs(request: CodeRequest):
     return generate_documentation(request.code, request.language)
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=8000)
